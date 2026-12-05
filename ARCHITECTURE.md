@@ -287,7 +287,7 @@ Exported from `package:llm_markdown_renderer/llm_markdown_renderer.dart`:
   so the node can gain fields without breaking them): `MarkdownLinkCallback`,
   `MarkdownImageBuilder`,
   `MarkdownCodeBlockBuilder`, `MarkdownMathBuilder`, `MarkdownThinkingBuilder`,
-  `MarkdownCitationBuilder`, `MarkdownCitationCallback`;
+  `MarkdownCitationBuilder`, `MarkdownCitationCallback`, `ThinkingLabels`;
 * everything in `parser.dart`.
 
 Exported from `package:llm_markdown_renderer/parser.dart` (no Flutter):
@@ -332,6 +332,7 @@ differences, made so that every append stays cheap:
 | `test/parser/inline_test.dart` | Inline syntax and the streaming mode (speculative closing, hidden partial links and delimiters). |
 | `test/parser/math_test.dart` | Inline and display math, Pandoc's dollar rules (prices stay text), escapes, math blocks in lists and quotes, and the streaming cases: open math, hidden partial delimiters, identity of closed math blocks. |
 | `test/parser/ast_test.dart` | Value semantics of every AST node: equality (ignoring block ids), `hashCode` and `toString`. |
+| `test/parser/options_test.dart` | `MarkdownParserOptions.copyWith`, value equality and `toString`. |
 | `test/parser/line_buffer_test.dart` | Line splitting, CR/LF handling across chunks, surrogate hold-back. |
 | `test/highlight/highlighter_test.dart` | Every built-in language yields ordered, in-range tokens; multi-line state carries across lines; incremental equals one-shot; custom languages. |
 | `test/controller_test.dart` | Controller semantics, per-frame notification coalescing, disposal safety. |
@@ -340,6 +341,7 @@ differences, made so that every append stays cheap:
 | `test/widgets/code_block_test.dart` | Copy button and feedback, theme colors, language changes, chunked rendering of long blocks, custom builder. |
 | `test/parser/thinking_citations_test.dart` | Citation markers and what is not one (links, definitions, indexing, ranges, tasks, escapes), `<think>` sections (same-line tags, case, only at the start of the reply, `</think>` inside code, text after the closing tag, unclosed), the streaming cases (hidden partial tags and markers), identity of finished blocks inside a section, and that an append costs the same in a 10- and a 1,500-paragraph section. |
 | `test/widgets/custom_builders_test.dart` | The default thinking view (expanded while thinking, collapsed when done, user toggle sticks, semantics), `thinkingBuilder`, citations by default / with `onTapCitation` / with `citationBuilder`, `codeBlockBuilder` returning `null`. |
+| `test/widgets/labels_and_styles_test.dart` | `ThinkingLabels` replacing the header text (open and closed), `thinkingStyle` on header and content, `citationStyle` on plain and tappable markers, and the new theme fields in `copyWith`, `lerp` and equality. |
 | `test/widgets/math_test.dart` | The TeX fallback without a builder, the builder for inline and display math, the builder never called for open math, finished math not rebuilt, wide math scrolling, math source staying left-to-right. |
 | `test/widgets/accessibility_test.dart` | Semantics roles and labels, RTL layout and mirroring, large text scales. |
 | `test/golden/streaming_golden_test.dart` | A mid-stream snapshot (open fence, table, list) in light and dark, against `test/golden/goldens/*.png`. Rendered with the default test font so layout is identical everywhere, and compared with a 2% pixel tolerance because the rasterizer anti-aliases edges slightly differently per operating system (a changed layout, color or missing widget moves far more pixels; a size change always fails). Regenerate with `flutter test --update-goldens test/golden`. |

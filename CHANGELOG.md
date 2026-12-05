@@ -1,3 +1,13 @@
+## 1.1.0
+
+* `ThinkingLabels` and `StreamingMarkdown(thinkingLabels: ...)` translate the "Thinking…" / "Thoughts" header of the default thinking view, without writing a `thinkingBuilder`. Screen readers announce the same text.
+* `MarkdownTheme.thinkingStyle` restyles `<think>` sections (default: `blockquoteStyle`) and `MarkdownTheme.citationStyle` restyles citation markers (default: like the surrounding text, or `linkStyle` for tappable labels). Both are included in `copyWith`, `lerp` and equality.
+* `MarkdownParserOptions` has `copyWith`, value equality and `toString`, e.g. `const MarkdownParserOptions().copyWith(math: false)`.
+
+Repository:
+
+* CI also runs weekly against the latest stable Flutter, to catch SDK changes before they affect the pub.dev score.
+
 ## 1.0.1
 
 * Remove the static analysis warnings under Flutter 3.50, which deprecates `package:flutter/material.dart` in favour of `package:material_ui`. The package keeps using `flutter/material.dart` for now, because moving to `material_ui` would give it a `ThemeData` that apps on `flutter/material.dart` cannot pass in. It will move once apps have migrated, in a major release.

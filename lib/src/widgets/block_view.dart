@@ -289,7 +289,7 @@ class _ThinkingViewState extends State<_ThinkingView> {
     final block = widget.block;
     final config = widget.config;
     final theme = config.theme;
-    final style = theme.blockquoteStyle;
+    final style = theme.thinkingStyle ?? theme.blockquoteStyle;
     final content = BlockColumn(
       blocks: block.children,
       config: config,
@@ -313,7 +313,9 @@ class _ThinkingViewState extends State<_ThinkingView> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  block.isOpen ? 'Thinking\u2026' : 'Thoughts',
+                  block.isOpen
+                      ? config.thinkingLabels.thinking
+                      : config.thinkingLabels.done,
                   style: style,
                 ),
                 Icon(

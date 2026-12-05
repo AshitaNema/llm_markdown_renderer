@@ -48,6 +48,8 @@ final class MarkdownTheme extends ThemeExtension<MarkdownTheme> {
     required this.blockSpacing,
     required this.listItemSpacing,
     required this.syntaxTheme,
+    this.thinkingStyle,
+    this.citationStyle,
   }) : assert(headingStyles.length == 6, 'Provide exactly six heading styles');
 
   /// Derives a complete theme from [theme]'s colour scheme and text theme.
@@ -209,6 +211,14 @@ final class MarkdownTheme extends ThemeExtension<MarkdownTheme> {
   /// Token colours for syntax-highlighted code.
   final SyntaxTheme syntaxTheme;
 
+  /// Text style of `<think>` sections (their header and content), or `null`
+  /// to use [blockquoteStyle].
+  final TextStyle? thinkingStyle;
+
+  /// Style merged over citation markers such as `[1]`, or `null` to show
+  /// them like the text around them (and tappable labels like [linkStyle]).
+  final TextStyle? citationStyle;
+
   /// The style for a heading of [level] (1–6).
   TextStyle headingStyle(int level) => headingStyles[(level - 1).clamp(0, 5)];
 
@@ -238,6 +248,8 @@ final class MarkdownTheme extends ThemeExtension<MarkdownTheme> {
     double? blockSpacing,
     double? listItemSpacing,
     SyntaxTheme? syntaxTheme,
+    TextStyle? thinkingStyle,
+    TextStyle? citationStyle,
   }) {
     return MarkdownTheme(
       bodyStyle: bodyStyle ?? this.bodyStyle,
@@ -267,6 +279,8 @@ final class MarkdownTheme extends ThemeExtension<MarkdownTheme> {
       blockSpacing: blockSpacing ?? this.blockSpacing,
       listItemSpacing: listItemSpacing ?? this.listItemSpacing,
       syntaxTheme: syntaxTheme ?? this.syntaxTheme,
+      thinkingStyle: thinkingStyle ?? this.thinkingStyle,
+      citationStyle: citationStyle ?? this.citationStyle,
     );
   }
 
@@ -327,6 +341,8 @@ final class MarkdownTheme extends ThemeExtension<MarkdownTheme> {
       blockSpacing: d(blockSpacing, other.blockSpacing),
       listItemSpacing: d(listItemSpacing, other.listItemSpacing),
       syntaxTheme: SyntaxTheme.lerp(syntaxTheme, other.syntaxTheme, t),
+      thinkingStyle: TextStyle.lerp(thinkingStyle, other.thinkingStyle, t),
+      citationStyle: TextStyle.lerp(citationStyle, other.citationStyle, t),
     );
   }
 
@@ -356,7 +372,9 @@ final class MarkdownTheme extends ThemeExtension<MarkdownTheme> {
       other.listIndent == listIndent &&
       other.blockSpacing == blockSpacing &&
       other.listItemSpacing == listItemSpacing &&
-      other.syntaxTheme == syntaxTheme;
+      other.syntaxTheme == syntaxTheme &&
+      other.thinkingStyle == thinkingStyle &&
+      other.citationStyle == citationStyle;
 
   @override
   int get hashCode => Object.hashAll([
@@ -384,6 +402,8 @@ final class MarkdownTheme extends ThemeExtension<MarkdownTheme> {
     blockSpacing,
     listItemSpacing,
     syntaxTheme,
+    thinkingStyle,
+    citationStyle,
   ]);
 
   static bool _listEq(List<TextStyle> a, List<TextStyle> b) {

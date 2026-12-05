@@ -168,6 +168,19 @@ StreamingMarkdown(
   case it turns out to be a link or a definition.
 * Turn either off with `MarkdownParserOptions(citations: false)` or
   `MarkdownParserOptions(thinking: false)`.
+* The header of the default thinking view is English. Translate it without
+  writing a builder:
+
+  ```dart
+  StreamingMarkdown(
+    controller: controller,
+    thinkingLabels: const ThinkingLabels(thinking: 'Réflexion…', done: 'Raisonnement'),
+  )
+  ```
+
+* Restyle both through the theme: `MarkdownTheme.thinkingStyle` (default: the
+  block quote style) and `MarkdownTheme.citationStyle` (default: like the
+  surrounding text, or the link style for tappable labels).
 
 ### LaTeX math
 
@@ -262,6 +275,7 @@ MaterialApp(
     MarkdownTheme.fromTheme(base).copyWith(
       blockSpacing: 18,
       codeBlockBorderRadius: 12,
+      citationStyle: const TextStyle(fontSize: 11, color: Colors.teal),
       syntaxTheme: SyntaxTheme.light().copyWith(styles: {
         TokenKind.keyword: const TextStyle(color: Colors.deepPurple),
       }),
