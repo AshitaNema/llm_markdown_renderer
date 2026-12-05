@@ -30,5 +30,6 @@ export 'src/widgets/render_config.dart'
         MarkdownImageBuilder,
         MarkdownLinkCallback,
         MarkdownMathBuilder,
-        MarkdownThinkingBuilder;
+        MarkdownThinkingBuilder,
+        ThinkingLabels;
 export 'src/widgets/streaming_markdown.dart';

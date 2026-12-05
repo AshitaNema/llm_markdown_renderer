@@ -46,6 +46,7 @@ class StreamingMarkdown extends StatefulWidget {
     this.thinkingBuilder,
     this.citationBuilder,
     this.onTapCitation,
+    this.thinkingLabels = const ThinkingLabels(),
     this.highlighter = const CodeHighlighter.defaults(),
   }) : stream = null,
        data = null,
@@ -74,6 +75,7 @@ class StreamingMarkdown extends StatefulWidget {
     this.thinkingBuilder,
     this.citationBuilder,
     this.onTapCitation,
+    this.thinkingLabels = const ThinkingLabels(),
     this.highlighter = const CodeHighlighter.defaults(),
   }) : controller = null,
        data = null;
@@ -92,6 +94,7 @@ class StreamingMarkdown extends StatefulWidget {
     this.thinkingBuilder,
     this.citationBuilder,
     this.onTapCitation,
+    this.thinkingLabels = const ThinkingLabels(),
     this.highlighter = const CodeHighlighter.defaults(),
   }) : controller = null,
        stream = null,
@@ -156,6 +159,10 @@ class StreamingMarkdown extends StatefulWidget {
   /// links. Without it (and without [citationBuilder]) citations look like
   /// the original text.
   final MarkdownCitationCallback? onTapCitation;
+
+  /// The header text of the default thinking view ("Thinking…" and
+  /// "Thoughts"); see [ThinkingLabels].
+  final ThinkingLabels thinkingLabels;
 
   /// Tokenizes code for syntax highlighting.
   final CodeHighlighter highlighter;
@@ -271,6 +278,7 @@ class _StreamingMarkdownState extends State<StreamingMarkdown> {
       thinkingBuilder: widget.thinkingBuilder,
       citationBuilder: widget.citationBuilder,
       onTapCitation: widget.onTapCitation,
+      thinkingLabels: widget.thinkingLabels,
     );
     final old = _config;
     // Keep the previous object when nothing changed so finished blocks stay
@@ -284,7 +292,8 @@ class _StreamingMarkdownState extends State<StreamingMarkdown> {
         old.mathBuilder == next.mathBuilder &&
         old.thinkingBuilder == next.thinkingBuilder &&
         old.citationBuilder == next.citationBuilder &&
-        old.onTapCitation == next.onTapCitation) {
+        old.onTapCitation == next.onTapCitation &&
+        old.thinkingLabels == next.thinkingLabels) {
       return old;
     }
     return _config = next;

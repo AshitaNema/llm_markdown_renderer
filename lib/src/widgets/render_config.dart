@@ -63,6 +63,48 @@ typedef MarkdownCitationBuilder =
       TextStyle style,
     );
 
+/// The header text of the default `<think>` section view, for apps that are
+/// not in English.
+///
+/// ```dart
+/// StreamingMarkdown(
+///   controller: controller,
+///   thinkingLabels: const ThinkingLabels(
+///     thinking: 'Réflexion…',
+///     done: 'Raisonnement',
+///   ),
+/// )
+/// ```
+///
+/// Screen readers announce the same text. A `thinkingBuilder` replaces the
+/// whole view, labels included.
+@immutable
+final class ThinkingLabels {
+  /// Creates labels; the defaults are English.
+  const ThinkingLabels({
+    this.thinking = 'Thinking\u2026',
+    this.done = 'Thoughts',
+  });
+
+  /// Shown while the model is still thinking.
+  final String thinking;
+
+  /// Shown once the section has closed.
+  final String done;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ThinkingLabels &&
+      other.thinking == thinking &&
+      other.done == done;
+
+  @override
+  int get hashCode => Object.hash(ThinkingLabels, thinking, done);
+
+  @override
+  String toString() => 'ThinkingLabels(thinking: $thinking, done: $done)';
+}
+
 /// Called when the user taps one label of a citation marker.
 typedef MarkdownCitationCallback = void Function(String label);
 
@@ -104,6 +146,7 @@ class MarkdownRenderConfig {
     this.thinkingBuilder,
     this.citationBuilder,
     this.onTapCitation,
+    this.thinkingLabels = const ThinkingLabels(),
   });
 
   /// The resolved theme.
@@ -132,4 +175,7 @@ class MarkdownRenderConfig {
 
   /// Citation tap handler.
   final MarkdownCitationCallback? onTapCitation;
+
+  /// Header text of the default thinking view.
+  final ThinkingLabels thinkingLabels;
 }

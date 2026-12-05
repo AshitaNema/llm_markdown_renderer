@@ -163,7 +163,7 @@ InlineSpan _citationSpan(
   }
   final tap = config.onTapCitation;
   if (tap == null || recognizers == null) {
-    return TextSpan(text: cite.source);
+    return TextSpan(text: cite.source, style: config.theme.citationStyle);
   }
   final children = <InlineSpan>[const TextSpan(text: '[')];
   for (var k = 0; k < labels.length; k++) {
@@ -174,7 +174,7 @@ InlineSpan _citationSpan(
       if (k > 0) const TextSpan(text: ', '),
       TextSpan(
         text: label,
-        style: config.theme.linkStyle,
+        style: config.theme.citationStyle ?? config.theme.linkStyle,
         recognizer: recognizer,
         mouseCursor: SystemMouseCursors.click,
       ),

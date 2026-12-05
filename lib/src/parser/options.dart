@@ -52,4 +52,53 @@ final class MarkdownParserOptions {
   /// start or end a line (`</think>`, `…done.</think>`, `</think> Answer`)
   /// and is ignored inside code blocks and in the middle of a line.
   final bool thinking;
+
+  /// A copy with the given features changed, e.g.
+  /// `const MarkdownParserOptions().copyWith(math: false)`.
+  MarkdownParserOptions copyWith({
+    bool? tables,
+    bool? strikethrough,
+    bool? taskLists,
+    bool? autolinks,
+    bool? math,
+    bool? citations,
+    bool? thinking,
+  }) => MarkdownParserOptions(
+    tables: tables ?? this.tables,
+    strikethrough: strikethrough ?? this.strikethrough,
+    taskLists: taskLists ?? this.taskLists,
+    autolinks: autolinks ?? this.autolinks,
+    math: math ?? this.math,
+    citations: citations ?? this.citations,
+    thinking: thinking ?? this.thinking,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is MarkdownParserOptions &&
+      other.tables == tables &&
+      other.strikethrough == strikethrough &&
+      other.taskLists == taskLists &&
+      other.autolinks == autolinks &&
+      other.math == math &&
+      other.citations == citations &&
+      other.thinking == thinking;
+
+  @override
+  int get hashCode => Object.hash(
+    MarkdownParserOptions,
+    tables,
+    strikethrough,
+    taskLists,
+    autolinks,
+    math,
+    citations,
+    thinking,
+  );
+
+  @override
+  String toString() =>
+      'MarkdownParserOptions(tables: $tables, strikethrough: $strikethrough, '
+      'taskLists: $taskLists, autolinks: $autolinks, math: $math, '
+      'citations: $citations, thinking: $thinking)';
 }
